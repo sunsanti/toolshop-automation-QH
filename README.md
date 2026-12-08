@@ -94,3 +94,15 @@ Chạy hai ví dụ của [kịch bản giỏ hàng](tests/bdd/features/cart.fea
 ```bash
 python -m pytest tests/bdd -v --browser chromium
 ```
+
+## Kết quả CI
+
+[Lượt CI của QH trên PR #3](https://github.com/sunsanti/toolshop-automation-QH/actions/runs/48099041486) chạy xanh trên Chromium, Firefox và WebKit.
+
+![Ba job CI của QH đều xanh](docs/screenshots/ci-green.png)
+
+## Trace Viewer
+
+Ảnh minh họa của QH chụp từ một lượt gỡ lỗi local. Sau khi thêm Claw Hammer vào giỏ, lượt chạy minh họa cố ý bấm một phần tử không tồn tại để hiển thị bước lỗi, thông báo timeout và ảnh trang trong Trace Viewer.
+
+![Trace Viewer của QH hiển thị bước lỗi](docs/screenshots/trace-viewer.png)
