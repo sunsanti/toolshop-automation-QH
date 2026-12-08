@@ -1,5 +1,7 @@
 # Toolshop Automation QH
 
+[![CI](https://github.com/sunsanti/toolshop-automation-QH/actions/workflows/ci.yml/badge.svg)](https://github.com/sunsanti/toolshop-automation-QH/actions/workflows/ci.yml)
+
 Dự án kiểm thử tự động cho website **Practice Software Testing (Toolshop)**. Sprint 1 thiết lập bộ kiểm thử và kiểm tra nhanh các luồng tìm kiếm, thêm sản phẩm vào giỏ, đăng nhập và gửi biểu mẫu liên hệ.
 
 ## Công nghệ
@@ -54,7 +56,7 @@ macOS / Linux (đã `source .venv/bin/activate`):
 pytest -m smoke --browser chromium -v
 ```
 
-## Bảng test case Sprint 1 và Sprint 2
+## Bảng test case Sprint 1, Sprint 2 và Sprint 2b
 
 | ID | Chức năng | Mô tả | Các bước | Dữ liệu | Kết quả mong đợi |
 |---|---|---|---|---|---|
@@ -83,3 +85,24 @@ pytest -m smoke --browser chromium -v
 | TC-API-05 | Đăng ký | Kiểm tra body đăng ký rỗng | POST `/users/register` với body `{}` | `{}` | HTTP 422; có lỗi email và password |
 | TC-API-06 | Người dùng | Truy cập profile với token | Đăng ký/đăng nhập → GET `/users/me` | Token hợp lệ | HTTP 200; email đúng tài khoản |
 | TC-API-07 | API giỏ hàng | Lưu sản phẩm và số lượng | Tạo cart → POST item quantity 2 → GET cart | Product đầu tiên; quantity 2 | Cart có 1 item đúng ID và số lượng |
+| TC-BDD-01 | Giỏ hàng (BDD) | Tính thành tiền | Mở sản phẩm → thêm vào giỏ → mở giỏ | `Combination Pliers, 1`; `Claw Hammer, 3` | Một dòng đúng sản phẩm, thành tiền = đơn giá × số lượng, tổng giỏ = tổng các dòng |
+
+## BDD
+
+Chạy hai ví dụ của [kịch bản giỏ hàng](tests/bdd/features/cart.feature) sau khi cài đặt và chọn môi trường Python theo hướng dẫn ở trên.
+
+```bash
+python -m pytest tests/bdd -v --browser chromium
+```
+
+## Kết quả CI
+
+[Lượt CI của QH trên PR #3](https://github.com/sunsanti/toolshop-automation-QH/actions/runs/48099041486) chạy xanh trên Chromium, Firefox và WebKit.
+
+![Ba job CI của QH đều xanh](docs/screenshots/ci-green.png)
+
+## Trace Viewer
+
+Ảnh minh họa của QH chụp từ một lượt gỡ lỗi local. Sau khi thêm Claw Hammer vào giỏ, lượt chạy minh họa cố ý bấm một phần tử không tồn tại để hiển thị bước lỗi, thông báo timeout và ảnh trang trong Trace Viewer.
+
+![Trace Viewer của QH hiển thị bước lỗi](docs/screenshots/trace-viewer.png)
