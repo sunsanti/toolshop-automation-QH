@@ -4,6 +4,13 @@
 
 Dự án kiểm thử tự động cho website **Practice Software Testing (Toolshop)**. Sprint 1 thiết lập bộ kiểm thử và kiểm tra nhanh các luồng tìm kiếm, thêm sản phẩm vào giỏ, đăng nhập và gửi biểu mẫu liên hệ.
 
+## Phân công
+
+| Thành viên | Công việc |
+|---|---|
+| Dương Đăng Quân (A) | Cấu hình project, fixture, Page Object, test theo phân công, step definition BDD, CI và job BUGGY, siết assertion TC-SMK-02 |
+| Nguyễn Thị Huyền (B) | README, test UI/API theo phân công, feature BDD, ảnh CI và Trace Viewer, phân loại BUGGY, báo cáo lỗi và test AI có kiểm chứng |
+
 ## Công nghệ
 
 - **Python 3.12+** và **pytest** để viết và chạy test.
@@ -56,12 +63,44 @@ macOS / Linux (đã `source .venv/bin/activate`):
 pytest -m smoke --browser chromium -v
 ```
 
-## Bảng test case Sprint 1, Sprint 2 và Sprint 2b
+## Chạy toàn bộ test trên PROD và BUGGY
+
+Sao chép `.env.example` thành `.env` như phần cài đặt ở trên. Các biến môi trường đặt trong shell được ưu tiên.
+
+**PROD trên Windows PowerShell**
+
+```powershell
+$env:BASE_URL = 'https://practicesoftwaretesting.com'
+$env:API_URL = 'https://api.practicesoftwaretesting.com'
+$env:ROUTE_PREFIX = ''
+.\.venv\Scripts\python.exe -m pytest --browser chromium -v
+```
+
+**BUGGY trên Windows PowerShell**
+
+```powershell
+$env:BASE_URL = 'https://with-bugs.practicesoftwaretesting.com'
+$env:API_URL = 'https://api-with-bugs.practicesoftwaretesting.com'
+$env:ROUTE_PREFIX = '/#'
+.\.venv\Scripts\python.exe -m pytest --browser chromium -v --tracing retain-on-failure --screenshot only-on-failure
+```
+
+**macOS / Linux** sau khi kích hoạt môi trường ảo
+
+```bash
+BASE_URL=https://practicesoftwaretesting.com API_URL=https://api.practicesoftwaretesting.com ROUTE_PREFIX='' \
+  python -m pytest --browser chromium -v
+
+BASE_URL=https://with-bugs.practicesoftwaretesting.com API_URL=https://api-with-bugs.practicesoftwaretesting.com ROUTE_PREFIX='/#' \
+  python -m pytest --browser chromium -v --tracing retain-on-failure --screenshot only-on-failure
+```
+
+## Bảng test case Sprint 1 đến Sprint 3
 
 | ID | Chức năng | Mô tả | Các bước | Dữ liệu | Kết quả mong đợi |
 |---|---|---|---|---|---|
 | TC-SMK-01 | Tìm kiếm | Tìm theo từ khóa | Mở trang chủ → nhập từ khóa → Search | `pliers` | Có sản phẩm; mọi tên chứa "pliers" |
-| TC-SMK-02 | Giỏ hàng | Thêm sản phẩm vào giỏ | Mở Claw Hammer → số lượng 3 → Add to cart | `Claw Hammer`, `3` | Badge giỏ hàng hiện `3` |
+| TC-SMK-02 | Giỏ hàng | Thêm sản phẩm vào giỏ | Mở Claw Hammer → số lượng 3 → Add to cart | `Claw Hammer`, `3` | Hiện `Product added to shopping cart.` và badge giỏ hàng hiện `3` |
 | TC-SMK-03 | Đăng nhập | Email không tồn tại | Mở Login → nhập email ngẫu nhiên → Login | Email có uuid, `WrongPass123!` | Hiện `Invalid email or password`; vẫn ở `/auth/login` |
 | TC-SMK-04 | Liên hệ | Gửi form trống | Mở Contact → bấm Send | Form trống | Hiện `Subject is required` và `Message is required` |
 | TC-UI-01 | Tìm kiếm | Kiểm tra trạng thái không có kết quả | Mở trang chủ → nhập từ khóa → tìm kiếm | `zzz-no-such-tool` | 0 thẻ sản phẩm; hiện `There are no products found.` |
@@ -78,6 +117,7 @@ pytest -m smoke --browser chromium -v
 | TC-UI-12 | Liên kết ngoài | Mở liên kết GitHub | Mở trang chủ → click footer GitHub | Footer link | Mở tab mới đúng URL GitHub |
 | TC-UI-13 | Network | Trang vẫn hoạt động khi chặn ảnh | Chặn request ảnh bằng route → tải trang | Image route aborted | Tên sản phẩm vẫn hiển thị |
 | TC-UI-14 | Mock API | Empty-state khi API rỗng | Mock danh sách sản phẩm với `data: []` → tải trang | JSON `data: []` | Hiện `There are no products found.` và 0 thẻ sản phẩm |
+| TC-UI-15 | Sắp xếp theo tên | Đối chiếu thứ tự tên sản phẩm | Chọn A–Z → chờ hoàn tất → đọc tên | `name,asc` | Ít nhất hai sản phẩm và tên theo A–Z, không phân biệt hoa thường |
 | TC-API-01 | Danh sách sản phẩm | Hợp đồng dữ liệu và phân trang | GET `/products` → xác nhận status và JSON | `page=1` | HTTP 200; đủ pagination và thuộc tính hợp lệ |
 | TC-API-02 | API tìm kiếm | Lọc tên theo từ khóa | GET `/products/search` → đối chiếu tên | `data/search_keywords.json` | HTTP 200; tên đáp ứng tiêu chí test |
 | TC-API-03 | API bảo vệ | Truy cập endpoint bảo vệ không token | GET `/users/me` không token | Không token | HTTP 401 |
@@ -106,3 +146,31 @@ python -m pytest tests/bdd -v --browser chromium
 Ảnh minh họa của QH chụp từ một lượt gỡ lỗi local. Sau khi thêm Claw Hammer vào giỏ, lượt chạy minh họa cố ý bấm một phần tử không tồn tại để hiển thị bước lỗi, thông báo timeout và ảnh trang trong Trace Viewer.
 
 ![Trace Viewer của QH hiển thị bước lỗi](docs/screenshots/trace-viewer.png)
+
+## Đối chiếu PROD và BUGGY
+
+Workflow CI chạy toàn bộ test trên PROD bằng Chromium, Firefox và WebKit. Job `buggy` chạy cùng bộ test trên Toolshop Docker `sprint5-with-bugs`, dùng `ROUTE_PREFIX=/#` và `continue-on-error: true`. Ba job PROD xuất báo cáo riêng. Job BUGGY xuất artifact `report-buggy` gồm báo cáo HTML, ảnh lỗi và trace khi có lỗi.
+
+| Môi trường | Kết quả cơ sở của QH trước khi thêm TC-UI-15 |
+|---|---|
+| PROD | 31 passed trên mỗi trình duyệt |
+| BUGGY (Chromium) | 14 failed, 16 passed, 1 error |
+
+[Lượt chạy dùng để phân loại](https://github.com/sunsanti/toolshop-automation-QH/actions/runs/48104978592). Xem [các lượt CI của nhánh Sprint 3](https://github.com/sunsanti/toolshop-automation-QH/actions/workflows/ci.yml?query=branch%3Afeature%2FQuan-sprint3) để xem kết quả sau khi thêm TC-UI-15.
+
+[Phân loại BUGGY](docs/BUGGY_TRIAGE.md) ghi 7 lỗi nghiệp vụ và 5 kết quả đỏ do khác môi trường. [Báo cáo BUG-001 đến BUG-007](docs/BUG_REPORT.md) có bước tái hiện, kết quả mong đợi, kết quả thực tế và ảnh minh chứng.
+
+## Sử dụng AI có kiểm chứng
+
+| Test | Công cụ | AI viết gì | Sai ở đâu | Bản sửa | Commit |
+|---|---|---|---|---|---|
+| TC-UI-15, sắp xếp A–Z | ChatGPT | Chọn `name,asc`, đọc tên sản phẩm và so với `sorted(names)` | Đọc danh sách trước khi giao diện cập nhật và so sánh phân biệt hoa thường | Chờ `sorting_completed`, kiểm tra có ít nhất hai sản phẩm và so sánh bằng `str.casefold` | AI draft `494e224`, bản sửa `fbef585` |
+
+Bản nháp được chép nguyên vẹn từ [commit AI của NoName](https://github.com/sunsanti/toolshop-automation-NoName/commit/a6bb120) và lưu riêng trong lịch sử QH. Khi chạy lại bản nháp trên PROD bằng Chromium, test đỏ vì đọc `Combination Pliers` trước `Bolt Cutters`. Sau khi áp dụng [bản sửa từ NoName](https://github.com/sunsanti/toolshop-automation-NoName/commit/e9055a5), cùng test đó pass trên Chromium.
+
+## Test chập chờn (flaky)
+
+- Trang chủ có thể tải đè kết quả tìm kiếm nếu thao tác quá sớm. `HomePage.open()` chờ phản hồi tải danh sách ban đầu.
+- Tìm kiếm, lọc và sắp xếp có dấu hiệu hoàn tất trên trang. Test sắp xếp tên chờ `sorting_completed` trước khi đọc dữ liệu.
+- Test thanh trượt chờ đúng request chứa giá trần cuối cùng. Tài khoản test dùng email sinh bằng UUID để các lần chạy có dữ liệu riêng.
+- Các job PROD dùng `--reruns 1` để chịu được lỗi tạm thời. Nếu một test thường xuyên chỉ xanh khi chạy lại, cần kiểm tra báo cáo và trace để xử lý nguyên nhân.
