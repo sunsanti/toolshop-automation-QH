@@ -151,7 +151,7 @@ Báo cáo đối chiếu lượt kiểm thử Docker của QH. Các bước th�
 - **Kết quả mong đợi:** Thông báo thành công **"Product added to shopping cart."** (như PROD) và badge giỏ hàng hiện **3**.
 - **Kết quả thực tế:** Badge giỏ hàng vẫn tăng lên **3** (sản phẩm đã vào giỏ), nhưng thông báo là **"Oeps, something went wrong."** trên nền đỏ (`ngb-toast`, class `bg-danger`), rồi tự tắt. Người dùng được báo lỗi dù thao tác đã thành công. Lỗi: `Locator expected to have text 'Product added to shopping cart.'`, trong log có `unexpected value " Oeps, something went wrong. "`.
 - **Test phát hiện:** `tests/ui/test_smoke.py::test_add_claw_hammer_to_cart`
-- **Bằng chứng:** `docs/screenshots/BUG-007.png` (hình toast lỗi lấy từ [NoName](https://github.com/sunsanti/toolshop-automation-NoName/blob/b864a8b/docs/screenshots/BUG-007.png) vì toast tự tắt trước khi pytest chụp ảnh tự động). Trace và log của QH trong artifact `report-buggy` xác nhận cùng thông báo lỗi.
+- **Bằng chứng:** [Ảnh BUG-007](screenshots/BUG-007.png) là khung hình từ `trace.zip` của TC-SMK-02 trong artifact `report-buggy` của [lượt CI QH 48109423732](https://github.com/sunsanti/toolshop-automation-QH/actions/runs/48109423732). Khung hình được ghi khoảng 352 ms sau khi bấm Add to cart và thấy toast đỏ trên trang Claw Hammer. Log của cùng lượt CI ghi nhận `unexpected value " Oeps, something went wrong. "`.
 
   ![BUG-007](screenshots/BUG-007.png)
 

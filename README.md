@@ -164,9 +164,9 @@ Workflow CI chạy toàn bộ test trên PROD bằng Chromium, Firefox và WebKi
 
 | Test | Công cụ | AI viết gì | Sai ở đâu | Bản sửa | Commit |
 |---|---|---|---|---|---|
-| TC-UI-15, sắp xếp A–Z | ChatGPT | Chọn `name,asc`, đọc tên sản phẩm và so với `sorted(names)` | Đọc danh sách trước khi giao diện cập nhật và so sánh phân biệt hoa thường | Chờ `sorting_completed`, kiểm tra có ít nhất hai sản phẩm và so sánh bằng `str.casefold` | AI draft `494e224`, bản sửa `fbef585` |
+| TC-UI-15, sắp xếp A–Z | ChatGPT (Codex) | Dựa trên `HomePage` của QH, chọn `name,asc`, đọc tên bằng `all_text_contents()` và đối chiếu bằng `str.lower` | Đọc tên trước khi giao diện cập nhật nên vẫn lấy danh sách cũ | Xác nhận lựa chọn `name,asc`, chờ `sorting_completed`, lấy văn bản hiển thị và đối chiếu bằng `str.casefold()` | AI draft `eea33d5`, bản sửa `37d498c` |
 
-Bản nháp được chép nguyên vẹn từ [commit AI của NoName](https://github.com/sunsanti/toolshop-automation-NoName/commit/a6bb120) và lưu riêng trong lịch sử QH. Khi chạy lại bản nháp trên PROD bằng Chromium, test đỏ vì đọc `Combination Pliers` trước `Bolt Cutters`. Sau khi áp dụng [bản sửa từ NoName](https://github.com/sunsanti/toolshop-automation-NoName/commit/e9055a5), cùng test đó pass trên Chromium.
+Bản nháp `eea33d5` được AI viết mới dựa trên `HomePage` của QH và được commit nguyên vẹn trước khi chỉnh sửa. Trên PROD bằng Chromium, bản nháp fail vì đọc `Combination Pliers` ở vị trí đầu, nơi danh sách đã sắp xếp phải hiện `Bolt Cutters`. Bản sửa `37d498c` giữ điều kiện có ít nhất hai sản phẩm và chờ dấu hiệu sắp xếp hoàn tất trước khi đọc tên. Chạy lại cùng test trên PROD bằng Chromium được `1 passed`.
 
 ## Test chập chờn (flaky)
 
