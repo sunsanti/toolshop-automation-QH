@@ -31,6 +31,7 @@ def test_sort_by_price_orders_products(page, order):
     home.sort_by(order)
     expect(home.sorting_completed).to_be_attached()
     prices = home.prices()
+    assert len(prices) >= 2, f"need at least 2 products to check the order, got {prices}"
     assert prices == sorted(prices, reverse=order.endswith("desc")), prices
 
 
