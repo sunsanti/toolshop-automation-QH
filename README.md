@@ -4,7 +4,7 @@ Dự án kiểm thử tự động cho website **Practice Software Testing (Tool
 
 ## Công nghệ
 
-- **Python 3.12** và **pytest** để viết và chạy test.
+- **Python 3.12+** và **pytest** để viết và chạy test.
 - **Playwright** để thao tác trên trình duyệt và kiểm tra kết quả.
 - **Page Object Model** để tái sử dụng các thao tác với từng trang.
 
@@ -30,8 +30,26 @@ py -3.12 -m venv .venv
 Copy-Item .env.example .env
 ```
 
+## Cài đặt trên macOS / Linux
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+playwright install chromium
+cp .env.example .env
+```
+
 ## Chạy smoke test
+
+Windows PowerShell:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest tests/ui/test_smoke.py -m smoke --browser chromium -v
+```
+
+macOS / Linux (đã `source .venv/bin/activate`):
+
+```bash
+pytest -m smoke --browser chromium -v
 ```
