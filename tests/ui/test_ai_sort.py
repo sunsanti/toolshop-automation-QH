@@ -15,7 +15,9 @@ def test_sort_products_by_name_ascending(page):
     expect(home.product_names.first).to_be_visible()
 
     home.sort_by("name,asc")
-    displayed_names = [name.strip() for name in home.product_names.all_text_contents()]
+    expect(home.sort_select).to_have_value("name,asc")
+    expect(home.sorting_completed).to_be_attached()
+    displayed_names = [name.strip() for name in home.product_names.all_inner_texts()]
 
     assert len(displayed_names) >= 2, "Expected at least two products in the grid"
-    assert displayed_names == sorted(displayed_names, key=str.lower), displayed_names
+    assert displayed_names == sorted(displayed_names, key=str.casefold), displayed_names
